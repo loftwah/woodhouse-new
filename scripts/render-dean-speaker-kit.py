@@ -12,6 +12,9 @@ notes = f"""Dean Lofts (Loftwah)
 
 {bio}
 
+Full link collection on Linkarooie
+https://composer.loftwah.com/showcase/
+
 Talk and workshop examples
 DOOM on a Cloudflare Durable Object
 https://composer.loftwah.com/doom-edge
