@@ -24,6 +24,8 @@ overrides:
   "zod@>=4 <4.6.6": 4.6.6
   fast-uri@3.1.8: 3.1.9
   body-parser@2.3.0: 2.4.0
+  # GHSA-ghv9-86vm-4v8m: upgrade the affected cross-spawn 7.x line.
+  "cross-spawn@>=7 <7.1.0": 7.1.0
   # Woodhouse #177: patch the locked EmDash admin serializer pair and MCP's Node adapter.
   seroval@1.6.7: 1.6.11
   seroval-plugins@1.6.7: 1.6.11
