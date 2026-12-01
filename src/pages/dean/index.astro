@@ -7,6 +7,7 @@ const profileUrl = new URL("/dean/", siteOrigin).href;
 const description =
   "Dean Lofts (Loftwah) is a Melbourne DevOps engineer and music producer. Watch his developer demos, run the CI lab or listen to Loftwah The Beatsmiff.";
 const avatar = "https://showcase.loftwah.com/brand/creators/loftwah-avatar-v1.jpg";
+const googleProfile = "https://profile.google/@loftwah";
 const artistProfile = "https://www.abc.net.au/triplejunearthed/artist/loftwah-beatsmiff";
 const appleMusic = "https://music.apple.com/au/artist/loftwah-the-beatsmiff/1459124888";
 export const prerender = false;
@@ -39,6 +40,7 @@ export const prerender = false;
           "https://github.com/loftwah",
           "https://x.com/loftwah",
           "https://www.linkedin.com/in/deanlofts/",
+          googleProfile,
           artistProfile,
           appleMusic
         ]
@@ -156,6 +158,14 @@ export const prerender = false;
         <p>
           <a href="https://www.linkedin.com/in/deanlofts/" rel="me">
             linkedin.com/in/deanlofts ↗
+          </a>
+        </p>
+      </div>
+      <div class="margin-note">
+        <span class="margin-note__label">Google Search</span>
+        <p>
+          <a href={googleProfile} rel="me">
+            Loftwah on Google ↗
           </a>
         </p>
       </div>
