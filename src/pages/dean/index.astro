@@ -10,6 +10,8 @@ const avatar = "https://showcase.loftwah.com/brand/creators/loftwah-avatar-v1.jp
 const googleProfile = "https://profile.google/@loftwah";
 const artistProfile = "https://www.abc.net.au/triplejunearthed/artist/loftwah-beatsmiff";
 const appleMusic = "https://music.apple.com/au/artist/loftwah-the-beatsmiff/1459124888";
+const discogsDean = "https://www.discogs.com/artist/3573134-Dean-Lofts";
+const discogsLoftee = "https://www.discogs.com/artist/3573135-Loftee-Beats";
 export const prerender = false;
 ---
 
@@ -32,7 +34,7 @@ export const prerender = false;
         "@type": "Person",
         "@id": profileUrl + "#person",
         name: "Dean Lofts",
-        alternateName: ["Loftwah", "Loftwah The Beatsmiff"],
+        alternateName: ["Loftwah", "Loftwah The Beatsmiff", "Loftee Beats"],
         url: profileUrl,
         description,
         image: avatar,
@@ -42,7 +44,9 @@ export const prerender = false;
           "https://www.linkedin.com/in/deanlofts/",
           googleProfile,
           artistProfile,
-          appleMusic
+          appleMusic,
+          discogsDean,
+          discogsLoftee
         ]
       }
     })}
@@ -96,6 +100,21 @@ export const prerender = false;
           artist catalogue on Apple Music
         </a>
         or play the latest records on <a href="https://fm.loftwah.com/">LoftwahFM</a>.
+      </p>
+      <p>
+        Discogs lists my record credits under{" "}
+        <a href={discogsDean} rel="me">
+          Dean Lofts
+        </a>{" "}
+        and
+        <a href={discogsLoftee} rel="me">
+          Loftee Beats
+        </a>
+        . Rob Shaker and I mixed JR.’s album
+        <a href="https://69records.bandcamp.com/album/such-iz-life-2">
+          <cite>Such Iz Life 2</cite>
+        </a>
+        .
       </p>
       <h2>How the work got here</h2>
       <p>
