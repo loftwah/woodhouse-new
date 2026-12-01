@@ -1,4 +1,5 @@
 ---
+import speakerBio from "../../data/dean-speaker-bio.txt?raw";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SITE_ORIGIN } from "../../data/site-origin.ts";
 import { toJsonLd } from "../../data/safe-json";
@@ -6,6 +7,9 @@ const siteOrigin = Astro.site?.origin ?? SITE_ORIGIN;
 const profileUrl = new URL("/dean/", siteOrigin).href;
 const description =
   "Dean Lofts (Loftwah) is a Melbourne DevOps engineer and music producer. Watch his developer demos, run the CI lab or listen to Loftwah The Beatsmiff.";
+const headshot = "/dean/dean-lofts-headshot.jpg";
+const youtube = "https://www.youtube.com/@LoftwahTheBeatsmiff";
+const spotify = "https://open.spotify.com/artist/4RutEiEhEl0PH7J77J7mz8";
 const avatar = "https://showcase.loftwah.com/brand/creators/loftwah-avatar-v1.jpg";
 const googleProfile = "https://profile.google/@loftwah";
 const artistProfile = "https://www.abc.net.au/triplejunearthed/artist/loftwah-beatsmiff";
@@ -19,8 +23,8 @@ export const prerender = false;
   title="Dean Lofts (Loftwah)"
   description={description}
   path="/dean/"
-  image="/og/dean.jpg"
-  imageAlt="Woodhouse’s profile card for Dean Lofts, with the stages of a software release."
+  image="/og/dean-lofts-portrait.jpg"
+  imageAlt="Dean Lofts (Loftwah), DevOps engineer and music producer, beside his headshot."
 >
   <script
     slot="head"
@@ -37,7 +41,7 @@ export const prerender = false;
         alternateName: ["Loftwah", "Loftwah The Beatsmiff", "Loftee Beats"],
         url: profileUrl,
         description,
-        image: avatar,
+        image: new URL(headshot, siteOrigin).href,
         sameAs: [
           "https://github.com/loftwah",
           "https://x.com/loftwah",
@@ -45,38 +49,47 @@ export const prerender = false;
           googleProfile,
           artistProfile,
           appleMusic,
+          youtube,
+          spotify,
           discogsDean,
           discogsLoftee
         ]
       }
     })}
   />
-  <section class="container dossier-hero">
-    <div>
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">WOODHOUSE</a>
-        <span>/</span>
-        <span>Dean</span>
-      </nav>
-      <h1>Dean Lofts.</h1>
+  <section class="container dossier-hero dean-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">WOODHOUSE</a>
+      <span>/</span>
+      <span>Dean</span>
+    </nav>
+    <h1>Dean Lofts.</h1>
+    <img
+      class="dean-portrait"
+      src={headshot}
+      width="460"
+      height="460"
+      alt="Dean Lofts"
+      fetchpriority="high"
+    />
+    <div class="dean-intro">
       <p class="dossier-hero__summary">
         I’m Loftwah, a DevOps engineer and music producer in Melbourne. I build software, film the
         parts other developers can try for themselves, and make beats as Loftwah The Beatsmiff.
       </p>
-    </div>
-    <div class="dossier-hero__side">
-      <span class="micro-label">Systems · platform · products · agents</span>
-      <dl>
-        <dt>Based</dt>
-        <dd>Melbourne, Australia</dd>
-        <dt>Working on</dt>
-        <dd>The Loftwah Software Factory</dd>
-      </dl>
+      <div class="dossier-hero__actions">
+        <a class="dossier-hero__action" href="https://composer.loftwah.com/doom-edge">
+          Watch the DOOM demo
+        </a>
+        <a class="text-link" href="#speaker-bio">
+          Speaker kit
+        </a>
+      </div>
     </div>
   </section>
   <section class="container dossier-grid">
     <article class="prose">
-      <h2>Watch, build or listen</h2>
+      <h2 class="work-heading">Watch, build or listen</h2>
       <p>
         My <a href="https://composer.loftwah.com/doom-edge">DOOM on Cloudflare experiment</a> began
         with 387 copies of the same frame. The film and write-up show what it took to get the game
@@ -91,15 +104,23 @@ export const prerender = false;
         fix.
       </p>
       <p>
-        Hear my early work as{" "}
-        <a href={artistProfile} rel="me">
-          Loftwah The Beatsmiff on triple j Unearthed
+        For music, start with <a href="https://fm.loftwah.com/">LoftwahFM</a> or my{" "}
+        <a href={youtube} rel="me">
+          Official Artist Channel on YouTube
         </a>
-        , find my{" "}
+        . My Beatsmiff records are on{" "}
+        <a href={spotify} rel="me">
+          Spotify
+        </a>{" "}
+        and{" "}
         <a href={appleMusic} rel="me">
-          artist catalogue on Apple Music
+          Apple Music
         </a>
-        or play the latest records on <a href="https://fm.loftwah.com/">LoftwahFM</a>.
+        . You can hear my earlier work on{" "}
+        <a href={artistProfile} rel="me">
+          triple j Unearthed
+        </a>
+        .
       </p>
       <p>
         Discogs lists my record credits under{" "}
@@ -116,6 +137,23 @@ export const prerender = false;
         </a>
         .
       </p>
+      <section id="speaker-bio" aria-labelledby="speaker-title" tabindex="-1">
+        <h2 id="speaker-title">Speaker kit</h2>
+        <p>{speakerBio.trim()}</p>
+        <p class="kit-downloads">
+          <a href="/dean/dean-lofts-speaker-kit.zip" download>
+            Download bio and headshot (ZIP)
+          </a>
+          <a href={headshot} download>
+            Headshot only (JPG)
+          </a>
+          <a href={avatar}>Illustrated avatar</a>
+        </p>
+        <p>
+          For talks, developer workshops or music enquiries,{" "}
+          <a href="https://www.linkedin.com/in/deanlofts/">contact me on LinkedIn</a>.
+        </p>
+      </section>
       <h2>How the work got here</h2>
       <p>
         I started by gluing websites together with plugins. The useful skill was knowing what did
@@ -188,24 +226,64 @@ export const prerender = false;
           </a>
         </p>
       </div>
-      <div class="margin-note" id="speaker-bio">
-        <h2 class="margin-note__label">Speaker bio</h2>
-        <p>
-          Dean Lofts is a Melbourne DevOps engineer and music producer. As Loftwah, he makes
-          hands-on demos about running software and working with coding agents. He records as
-          Loftwah The Beatsmiff.
-        </p>
-        <p>
-          <a href={avatar}>Loftwah’s illustrated avatar</a>
-        </p>
-      </div>
-      <div class="margin-note">
-        <span class="margin-note__label">Talks and collaborations</span>
-        <p>
-          For speaking, developer workshops or music enquiries,{" "}
-          <a href="https://www.linkedin.com/in/deanlofts/">contact me on LinkedIn</a>.
-        </p>
-      </div>
     </section>
   </section>
 </BaseLayout>
+
+<style>
+  .dean-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 17rem);
+    grid-template-areas: "crumb photo" "name photo" "intro photo";
+    gap: 0 3rem;
+    align-items: center;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+  .dean-hero .breadcrumb {
+    grid-area: crumb;
+    align-self: end;
+  }
+  .dean-hero h1 {
+    grid-area: name;
+  }
+  .dean-intro {
+    grid-area: intro;
+  }
+  .dean-intro p {
+    margin: 0;
+  }
+  .dean-portrait {
+    grid-area: photo;
+    justify-self: end;
+    width: 100%;
+    height: auto;
+  }
+  .work-heading:first-child {
+    margin-top: 0;
+  }
+  #speaker-bio {
+    scroll-margin-top: 6rem;
+  }
+  .kit-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+  }
+  .kit-downloads a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 760px) {
+    .dean-hero {
+      grid-template-columns: minmax(0, 1fr) clamp(5.25rem, 24vw, 8rem);
+      grid-template-areas: "crumb photo" "name photo" "intro intro";
+      gap: 0 1rem;
+    }
+    .dean-hero h1 {
+      align-self: start;
+    }
+    .dean-intro {
+      margin-top: 1.15rem;
+    }
+  }
+</style>
