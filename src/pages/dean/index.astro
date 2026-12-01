@@ -3,28 +3,46 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SITE_ORIGIN } from "../../data/site-origin.ts";
 import { toJsonLd } from "../../data/safe-json";
 const siteOrigin = Astro.site?.origin ?? SITE_ORIGIN;
+const profileUrl = new URL("/dean/", siteOrigin).href;
+const description =
+  "Dean Lofts (Loftwah) is a Melbourne DevOps engineer and music producer. Watch his developer demos, run the CI lab or listen to Loftwah The Beatsmiff.";
+const avatar = "https://showcase.loftwah.com/brand/creators/loftwah-avatar-v1.jpg";
+const artistProfile = "https://www.abc.net.au/triplejunearthed/artist/loftwah-beatsmiff";
+const appleMusic = "https://music.apple.com/au/artist/loftwah-the-beatsmiff/1459124888";
 export const prerender = false;
 ---
 
 <BaseLayout
-  title="Dean Lofts"
-  description="Dean Lofts builds systems that turn intent into shipped software, then builds controls around what reality proves was wrong."
+  title="Dean Lofts (Loftwah)"
+  description={description}
   path="/dean/"
   image="/og/dean.jpg"
+  imageAlt="Woodhouse’s profile card for Dean Lofts, with the stages of a software release."
 >
   <script
     slot="head"
     type="application/ld+json"
     set:html={toJsonLd({
       "@context": "https://schema.org",
-      "@type": "Person",
-      name: "Dean Lofts",
-      url: `${siteOrigin}/dean/`,
-      sameAs: [
-        "https://github.com/loftwah",
-        "https://x.com/loftwah",
-        "https://www.linkedin.com/in/deanlofts/"
-      ]
+      "@type": "ProfilePage",
+      "@id": profileUrl,
+      url: profileUrl,
+      mainEntity: {
+        "@type": "Person",
+        "@id": profileUrl + "#person",
+        name: "Dean Lofts",
+        alternateName: ["Loftwah", "Loftwah The Beatsmiff"],
+        url: profileUrl,
+        description,
+        image: avatar,
+        sameAs: [
+          "https://github.com/loftwah",
+          "https://x.com/loftwah",
+          "https://www.linkedin.com/in/deanlofts/",
+          artistProfile,
+          appleMusic
+        ]
+      }
     })}
   />
   <section class="container dossier-hero">
@@ -36,8 +54,8 @@ export const prerender = false;
       </nav>
       <h1>Dean Lofts.</h1>
       <p class="dossier-hero__summary">
-        I build systems that turn intent into shipped software, then build controls around whatever
-        reality proves was wrong.
+        I’m Loftwah, a DevOps engineer and music producer in Melbourne. I build software, film the
+        parts other developers can try for themselves, and make beats as Loftwah The Beatsmiff.
       </p>
     </div>
     <div class="dossier-hero__side">
@@ -52,6 +70,31 @@ export const prerender = false;
   </section>
   <section class="container dossier-grid">
     <article class="prose">
+      <h2>Watch, build or listen</h2>
+      <p>
+        My <a href="https://composer.loftwah.com/doom-edge">DOOM on Cloudflare experiment</a> began
+        with 387 copies of the same frame. The film and write-up show what it took to get the game
+        moving inside a Durable Object.
+      </p>
+      <p>
+        In{" "}
+        <a href="https://composer.loftwah.com/articles/depot-agent-feedback-loop">
+          Depot and the feedback loop for coding agents
+        </a>
+        , you can watch the films, break a test on your own machine and use the failure to guide a
+        fix.
+      </p>
+      <p>
+        Hear my early work as{" "}
+        <a href={artistProfile} rel="me">
+          Loftwah The Beatsmiff on triple j Unearthed
+        </a>
+        , find my{" "}
+        <a href={appleMusic} rel="me">
+          artist catalogue on Apple Music
+        </a>
+        or play the latest records on <a href="https://fm.loftwah.com/">LoftwahFM</a>.
+      </p>
       <h2>How the work got here</h2>
       <p>
         I started by gluing websites together with plugins. The useful skill was knowing what did
@@ -116,9 +159,23 @@ export const prerender = false;
           </a>
         </p>
       </div>
+      <div class="margin-note" id="speaker-bio">
+        <h2 class="margin-note__label">Speaker bio</h2>
+        <p>
+          Dean Lofts is a Melbourne DevOps engineer and music producer. As Loftwah, he makes
+          hands-on demos about running software and working with coding agents. He records as
+          Loftwah The Beatsmiff.
+        </p>
+        <p>
+          <a href={avatar}>Loftwah’s illustrated avatar</a>
+        </p>
+      </div>
       <div class="margin-note">
-        <span class="margin-note__label">Get in touch</span>
-        <p>For work that fits the projects and practices here, contact Dean through X or GitHub.</p>
+        <span class="margin-note__label">Talks and collaborations</span>
+        <p>
+          For speaking, developer workshops or music enquiries,{" "}
+          <a href="https://www.linkedin.com/in/deanlofts/">contact me on LinkedIn</a>.
+        </p>
       </div>
     </section>
   </section>
