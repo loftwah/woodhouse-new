@@ -285,9 +285,10 @@ const sliceMask = sliced
   }
   .signature-plate__control button {
     appearance: none;
+    min-height: 2.75rem;
     border: 1px solid rgba(218, 231, 255, 0.34);
-    background: rgba(8, 13, 25, 0.72);
-    color: var(--paper-muted, #a9b8d0);
+    background: #080d19;
+    color: var(--paper, #fffaf0);
     font:
       500 0.7rem/1 var(--sans, system-ui),
       sans-serif;
@@ -296,17 +297,30 @@ const sliceMask = sliced
     padding: 0.55rem 0.8rem;
     border-radius: 999px;
     cursor: pointer;
-    backdrop-filter: blur(6px);
     transition:
       color 160ms ease,
       border-color 160ms ease,
       background 160ms ease;
   }
+  @supports (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px)) {
+    @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+      .signature-plate__control button {
+        background: rgb(8 13 25 / 86%);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .signature-plate__control button {
+      transition: none;
+    }
+  }
   .signature-plate__control button:hover,
   .signature-plate__control button:focus-visible {
     color: var(--acid, #e9ff49);
     border-color: rgba(233, 255, 73, 0.7);
-    background: rgba(8, 13, 25, 0.9);
+    background: #080d19;
   }
   .signature-plate__control button:focus-visible {
     outline: 2px solid var(--focus, #e9ff49);
@@ -422,12 +436,7 @@ const sliceMask = sliced
     bottom: 10rem;
   }
   .signature-plate--immersive .signature-plate__control button {
-    min-height: 2.75rem;
-    border-radius: 0;
-    border-color: var(--line-dark);
-    background: rgba(8, 13, 25, 0.78);
-    backdrop-filter: none;
-    color: var(--copy);
+    border-radius: 6px;
     font-size: 0.6rem;
     letter-spacing: 0.06em;
   }
