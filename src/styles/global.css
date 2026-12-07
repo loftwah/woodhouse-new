@@ -122,7 +122,6 @@ summary {
 .site-header {
   position: relative;
   z-index: 10;
-  border-bottom: 1px solid var(--line);
   background: var(--surface-deep);
 }
 .site-header__inner {
@@ -324,7 +323,6 @@ summary {
 
 .section {
   padding-block: clamp(4rem, 8vw, 8rem);
-  border-top: 1px solid var(--line);
 }
 .section--compact {
   padding-block: clamp(3rem, 5vw, 5rem);
@@ -393,16 +391,13 @@ summary {
   line-height: 1.5;
 }
 
-.project-ledger {
-  border-top: 1px solid var(--line);
-}
+
 .project-row {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.9fr);
   align-items: stretch;
   gap: clamp(1.2rem, 3.2vw, 3.25rem);
   padding: 1.5rem 0;
-  border-bottom: 1px solid var(--line);
   color: var(--paper);
   transition: background-color 160ms ease;
 }
@@ -1555,7 +1550,6 @@ figure.image-plate--inline {
 
 .site-footer {
   padding: 3rem var(--gutter) 1.35rem;
-  border-top: 1px solid var(--line);
   background: var(--surface-deep);
 }
 .site-footer__top {
@@ -1583,7 +1577,6 @@ figure.image-plate--inline {
   flex-wrap: wrap;
   gap: 1.2rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.57rem;
@@ -2096,7 +2089,6 @@ body {
 
 .site-header {
   border: 0;
-  border-bottom: 2px solid var(--acid);
   color: #fffaf0;
   background: var(--surface-deep);
 }
@@ -2314,7 +2306,6 @@ body {
 .home-artwork {
   padding-block: clamp(2.8rem, 5vw, 4.5rem);
   margin-top: clamp(2.1rem, 3.6vw, 3.2rem);
-  border-top: 1px solid var(--line);
 }
 .home-artwork__heading {
   display: flex;
@@ -2375,7 +2366,6 @@ body {
   gap: 0.48rem;
   min-height: 11rem;
   padding: 0.9rem 1rem 1rem;
-  border-top: 1px solid var(--line);
 }
 .home-artwork__source {
   display: flex;
@@ -2419,7 +2409,6 @@ body {
   justify-content: space-between;
   gap: 1rem;
   padding-block: 0.95rem 1.25rem;
-  border-top: 1px solid var(--line-dark);
   color: var(--copy-soft);
   font-size: 0.72rem;
 }
@@ -2508,7 +2497,6 @@ a.project-row__image:hover img {
   gap: 0.6rem;
   min-height: 0;
   padding: 0.55rem 0.75rem;
-  border-top: 1px solid var(--line);
   background: var(--surface-soft);
 }
 .project-row__domainline {
@@ -2788,7 +2776,6 @@ a.project-row__image:hover img {
 .dossier-hero__side {
   max-width: 25rem;
   padding: 1rem 0 0;
-  border-top: 2px solid var(--acid);
 }
 .dossier-hero__side dd {
   color: var(--paper);
