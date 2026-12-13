@@ -16,16 +16,19 @@ minimumReleaseAgeExclude:
   - "@storybook/builder-vite@10.6.6"
   - storybook@10.6.6
 overrides:
+  "ws@8": 8.23.0
+  "minimatch@10": 11.0.10
+  "css-what@7": 8.1.0
   sharp@0.35.4: 0.35.5
   "undici@>=7 <7.30.1": 7.30.1
-  dompurify@3.4.16: 3.4.17
+  dompurify: 3.5.1
   ip-address@10.7.2: 10.7.4
   "undici@>=8 <8.12.2": 8.12.2
   "zod@>=4 <4.6.6": 4.6.6
   fast-uri@3.1.8: 3.1.9
   body-parser@2.3.0: 2.4.0
-  # GHSA-ghv9-86vm-4v8m: upgrade the affected cross-spawn 7.x line.
-  "cross-spawn@>=7 <7.1.0": 7.1.0
+  # GHSA-w3gc-668g-rf8f: upgrade the affected cross-spawn 7.x line.
+  "cross-spawn@>=7 <7.1.1": 7.1.1
   # Woodhouse #177: patch the locked EmDash admin serializer pair and MCP's Node adapter.
   seroval@1.6.7: 1.6.11
   seroval-plugins@1.6.7: 1.6.11
