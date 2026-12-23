@@ -1,6 +1,39 @@
 # Artifacts workspace lifecycle lab
 
-Answers [issue #6](https://github.com/loftwah/woodhouse-new/issues/6). Reviewed 4 October 2026.
+## December comparison
+
+[Issue #281](https://github.com/loftwah/woodhouse-new/issues/281) revisited the [October Git baseline](#what-this-is). Keep ordinary worktrees for preparing two competing changes to one pinned mini-app. Both produced the same portable commits as the simulator and were quicker to start. [Composer #717](https://github.com/loftwah/app-composer/issues/717) could revisit a hosted workspace if a second machine needs to resume an unfinished proposal. That would introduce a storage bill, a location decision, stale credentials and recovery risks. Keep a verified Git bundle and the original base ID as the exit path. GitHub still owns reviews and acceptance.
+
+Run from the repository root with Node 22.19+ and Git 2.32+. The command uses npx to fetch Wrangler 4.177.0 separately from the deployed application. The first invocation can need network access. The simulator uses loopback only and no Cloudflare account.
+
+```sh
+pnpm run lab:artifacts:compare
+pnpm run lab:artifacts:compare --public-import
+```
+
+The second command also imports the fixed public octocat/Hello-World HTTPS example. No other upstream is accepted. The comparison starts the original baseline in disposable storage, then tests identical conflicting edits on the same source commit. It verifies the diff, clone, fetch, push, binding read and restoration after a reset. The only retained output is the console report. Use the separate October command to keep bundles.
+
+### One local run on 23 December 2026
+
+Git 2.50.1 and Wrangler 4.177.0 with `dev --local`, `remote: false` and a fresh persistence directory. Times in milliseconds, excluding dependency installation. Git startup includes the fixture commit. Simulator startup ends when the Worker answers its first authenticated probe.
+
+| Operation | Git | Local Artifacts |
+| --- | ---: | ---: |
+| Start | 70 | 803 |
+| Left and right worktree or fork | 27 / 30 | 143 / 134 |
+| Clone after fork | unnecessary | 158 / 136 |
+| Export bundle | 18 / 19 | 20 / 15 |
+| Restore cleanly | 28 / 25 | 26 / 23 |
+
+The ordinary baseline took 770 ms separately. Both paths restored `45537ba90eaa` and `252b8af22c93` from `43a2e84ef71c`. The two proposals disagree on one line. Merging them raised that conflict. Git rejected a push over the file limit. A failed bundle export left the commit available for retry. Revoked and cross-repository credentials failed. A deliberately supplied hook stayed idle. The public import succeeded. The version guard checks missing and old Git output before startup.
+
+After interrupting the server, we occupied its old Git port. Restart took 674 ms. Re-reading each remote restored access to the same commits. Deleting the left fork twice preserved the right and the source. Resetting only the run’s Artifacts subtree cleared the source and preserved a sibling marker and the restored bundles. The final cleanup removes the disposable root. Never reset a shared Wrangler directory.
+
+The Workflow received create, token creation, token revocation **and push**. Earlier guidance predates local Git events. The observer prints event type, fixture name and Workflow instance only. It never builds or deploys. The comparison waits for each required event independently. Local delivery can lag the Git operation or fail without retry. [Current limitations, pricing and location](../../PLATFORM.md#artifacts) apply separately to hosted decisions.
+
+## October baseline
+
+[Issue #6](https://github.com/loftwah/woodhouse-new/issues/6), reviewed 4 October 2026.
 
 ## What this is
 
@@ -11,7 +44,6 @@ The lifecycle is implemented against a small store interface and exercised over 
 ```sh
 pnpm run lab:artifacts           # the documented run; prints a report
 pnpm run lab:artifacts -- --keep # keep the bundles and checkouts (default: keep)
-pnpm run lab:test                # the contract and failure tests
 ```
 
 Artefacts land under the ignored private `.release/lab/artifacts-lifecycle/<timestamp>/` and are deleted with `rm -rf` on that directory. Nothing is written outside it, and nothing here is a source file.
@@ -31,24 +63,6 @@ Two implementation choices came directly out of writing the tests:
 - **Changes are built with Git plumbing against a throwaway index** — `hash-object`, `update-index --cacheinfo`, `write-tree`, `commit-tree`, `update-ref` — rather than by writing the working tree and committing. Nothing checks out, nothing moves HEAD, no hook can run, and the fixture's own working tree still holds the baseline content afterwards. An earlier version wrote the working tree and then tried to repair HEAD; it corrupted the base branch and the tests caught it.
 - **Cleanup deletes exactly one ref.** `git update-ref -d refs/heads/task/<id>`, scoped, idempotent, and it leaves every other task's workspace and the base branch alone. A retried start for the same task id lands on the same base commit instead of failing or drifting.
 
-## Decision: defer
+## October decision
 
-No adoption, and no live trial.
-
-The local proof shows the lifecycle works, and the honest conclusion from it is that ordinary Git already provides everything this lab exercises: named isolated workspaces, a real diff, a portable bundle, provenance in the commit graph, and scoped cleanup. Artifacts' documented additions — programmatic fork, repo-scoped Git tokens, event subscriptions, Workers Builds — are a *different* way to do that, not a capability the local baseline lacks.
-
-What was not measured, and therefore not claimed: whether Artifacts reduces wall-clock time or operational friction for this factory. The lab cannot measure that, because there is no Artifacts environment to compare against and creating one is not authorised. **MP has not joined a waitlist, created a namespace, or spent anything under this issue.**
-
-The documented facts that would shape a real trial, from [PLATFORM.md](../../PLATFORM.md): open beta on Workers Paid; billing starts 15 October 2026 on operations and stored data; namespace jurisdiction is **US or EU only**, so Australian residency is not offered; storage separation is not process or OS sandboxing; and push-event subscriptions are capable of creating an unbounded trigger loop if wired to deploys.
-
-### Exit path
-
-Nothing to unwind. No account, no resource, no binding, no configuration. The lab is ordinary Node and `git`.
-
-### Revisit trigger
-
-Reopen when **all** of these hold: Artifacts reaches general availability with published per-operation pricing; the US/EU jurisdiction question has an answer that suits this factory; and a task in the last quarter was measurably slowed by workspace setup rather than by the work itself. Absent the first two there is nothing to evaluate, and absent the third there is no problem to solve.
-
-### Not authorised, and not done
-
-No competition entry, no account or signup, no new paid commitment, no private-source upload, no production provisioning or deployment, no cross-project workflow replacement, no GitHub Actions and no Workers Builds.
+The original branch experiment justified keeping Git. The December comparison adds local simulator evidence. Hosted speed, entitlement, durability and recovery remain untested.

@@ -22,7 +22,7 @@ Installing a package, adding a document, or having access to an account does not
 | --- | --- | --- | --- | --- |
 | [K2 event streams](#k2-event-streams) | Public beta, Workers Paid | Not provisioned, not trialled | Defer pending a bounded experiment | [#5](https://github.com/loftwah/woodhouse-new/issues/5) |
 | [Managed Cloudflare OS](#managed-cloudflare-os) | Waitlist for managed; the software itself is open source today | Waitlist not joined; no self-hosted deployment | Not needed now, with a revisit trigger | This document |
-| [Artifacts](#artifacts) | Open beta, Workers Paid | Not provisioned, not trialled | Defer pending a bounded experiment | [#6](https://github.com/loftwah/woodhouse-new/issues/6) |
+| [Artifacts](#artifacts) | Free and Paid | Local simulator only | Keep ordinary Git | [#281](https://github.com/loftwah/woodhouse-new/issues/281) |
 | [KV Instant](#kv-instant) | Private beta | Not requested | Not a fit — the limits exclude our use | [#2](https://github.com/loftwah/woodhouse-new/issues/2) |
 | [Basin](#basin) | Generally available | Not provisioned | Not needed; no analytical dataset | Asset Hunter outcomes, in its own repository |
 | [Modern Workers cryptography](#modern-workers-cryptography) | Opt-in, available today | Not enabled | Not needed; no post-quantum requirement | MAX security programme, in its own repository |
@@ -91,16 +91,12 @@ Work that belongs to another repository is referenced, not reproduced. See [Owne
 
 ## Artifacts
 
-- **Documented availability.** Open beta, for customers on the Workers Paid plan. Pricing is based on repository operations and stored data, and **billing begins on 15 October 2026**. It ships a Workers binding that can create and fork repositories, inspect files and commits, and issue repo-scoped Git tokens; event subscriptions for created, imported, forked, deleted, pushed, cloned and fetched events; a Workers Builds integration that deploys the production branch and creates Workers Previews for other branches; and dashboard and API metrics.
-- **Account access.** Not provisioned. Not trialled.
-- **Workload fit.** A versioned filesystem that speaks Git, designed for one repository per agent, session or task. That is close to what the factory already does with branches and worktrees, which is why the question is worth an experiment rather than an opinion.
-- **Existing baseline.** Branches and worktrees in an ordinary local checkout, GitHub as the authoritative issue, review and merge system.
-- **Chosen action.** Defer pending the bounded lifecycle and export experiment in [#6](https://github.com/loftwah/woodhouse-new/issues/6).
-- **Costs and limits.** Operations and stored data, from 15 October 2026. The jurisdiction choice is **US or EU**, set when a namespace is created. Australian residency is not offered, and free operation should not be assumed past the beta. Storage separation is not process or OS sandboxing: an Artifacts fork is not a place to run untrusted code.
-- **Data and security boundary.** Forked content and any Git hooks or scripts inside it are untrusted input. A push event subscription must stay observational — connecting it to auto-deploy or to GitHub writes creates an unbounded trigger loop. No Workers Builds or GitHub Actions should be enabled to make an evaluation look complete.
-- **Known unknowns.** Actual per-operation pricing, token expiry behaviour, and whether a deleted namespace can still be reached by a fork that was exported from it. All unproven.
-- **Source.** [We want you to build the next Git platform on Cloudflare](https://blog.cloudflare.com/next-git-platform-on-cloudflare/), published 1 October 2026. [Artifacts documentation](https://developers.cloudflare.com/artifacts/).
-- **Re-check trigger.** Re-read after 15 October 2026, when real billing starts, and before any adoption decision.
+Checked 23 December 2026 against the provider documentation and the [workspace comparison](lab/artifacts-lifecycle/README.md). Continue to use ordinary Git. Two one-line proposals restored the same commits in both backends. A simulator fork and clone took 270–301 ms against 27–30 ms for a worktree. No cloud trial or account change occurred. Keep source acceptance and reviews on GitHub. [Composer #717](https://github.com/loftwah/app-composer/issues/717) owns any later proposal workspace.
+
+- [Pricing](https://developers.cloudflare.com/artifacts/platform/pricing/) now covers Workers Free and Paid. Free includes 1,000 operations a day and 100 MB total. Paid includes 10,000 operations a month and 1 GB-month. Additional use costs US$0.15 per thousand operations and US$0.50 per GB-month. Repository-count billing is still listed as forthcoming. Disregard the old October start date.
+- [Limits](https://developers.cloudflare.com/artifacts/platform/limits/) include 32 MB per Free repository, 1 GB per Paid repository created from 29 September 2026, 32 MiB per file and 64 MiB per push. Compressed files can hit the limit sooner.
+- [Data location](https://developers.cloudflare.com/artifacts/guides/data-localization/) defaults to unrestricted. Named restrictions are EU, US and US FedRAMP. No Australian jurisdiction is listed. [Choose at namespace creation](https://developers.cloudflare.com/artifacts/concepts/namespaces/). Confirm access, location and budget before a separate hosted pilot.
+- [Local simulation](https://developers.cloudflare.com/artifacts/guides/local-development/) supports Git operations and Workflow subscriptions. Our observer received a real push event. Delivery order can vary, failures are logged without retry, and events do not form a transaction with the change. No local Queue, REST, Artifacts CLI, dashboard, SSH or LFS parity. A fork isolates Git storage only. Never run imported hooks or project code as part of inspection.
 
 ## KV Instant
 

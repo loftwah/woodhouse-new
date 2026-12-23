@@ -50,6 +50,7 @@
     "test": "node --experimental-strip-types --test --test-concurrency=2 scripts/*.test.mjs \"src/**/*.test.ts\"",
     "acceptance:share": "node scripts/acceptance-share.mjs",
     "lab:artifacts": "node lab/artifacts-lifecycle/report.mjs",
+    "lab:artifacts:compare": "npx --yes --package=wrangler@4.177.0 -- node lab/artifacts-lifecycle/simulator/compare.mjs",
     "lab:evidence": "node lab/evidence-replay/report.mjs",
     "test:host-reservation": "python3 -m unittest discover -s scripts -p host_validation_test.py",
     "workspace:prune": "node scripts/prune-workspace.mjs",

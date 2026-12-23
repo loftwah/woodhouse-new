@@ -1,0 +1,100 @@
+{
+  "name": "artifact-comparison-local",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-16",
+  "artifacts": [
+    {
+      "binding": "ARTIFACTS",
+      "namespace": "lab-default",
+      "remote": false
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "RECEIPTS",
+      "class_name": "Observe",
+      "name": "observe-local"
+    }
+  ],
+  "triggers": {
+    "events": [
+      {
+        "type": "cf.artifacts.repo.created",
+        "filter": {
+          "namespace": "lab-default"
+        },
+        "targets": [
+          {
+            "type": "workflow",
+            "workflow_name": "observe-local"
+          }
+        ]
+      },
+      {
+        "type": "cf.artifacts.repo.token.created",
+        "filter": {
+          "namespace": "lab-default",
+          "repo_name": "source"
+        },
+        "targets": [
+          {
+            "type": "workflow",
+            "workflow_name": "observe-local"
+          }
+        ]
+      },
+      {
+        "type": "cf.artifacts.repo.token.revoked",
+        "filter": {
+          "namespace": "lab-default",
+          "repo_name": "source"
+        },
+        "targets": [
+          {
+            "type": "workflow",
+            "workflow_name": "observe-local"
+          }
+        ]
+      },
+      {
+        "type": "cf.artifacts.repo.pushed",
+        "filter": {
+          "namespace": "lab-default",
+          "repo_name": "source"
+        },
+        "targets": [
+          {
+            "type": "workflow",
+            "workflow_name": "observe-local"
+          }
+        ]
+      },
+      {
+        "type": "cf.artifacts.repo.cloned",
+        "filter": {
+          "namespace": "lab-default",
+          "repo_name": "source"
+        },
+        "targets": [
+          {
+            "type": "workflow",
+            "workflow_name": "observe-local"
+          }
+        ]
+      },
+      {
+        "type": "cf.artifacts.repo.fetched",
+        "filter": {
+          "namespace": "lab-default",
+          "repo_name": "source"
+        },
+        "targets": [
+          {
+            "type": "workflow",
+            "workflow_name": "observe-local"
+          }
+        ]
+      }
+    ]
+  }
+}
