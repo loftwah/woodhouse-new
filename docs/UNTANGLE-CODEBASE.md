@@ -203,3 +203,40 @@ optimisation in #178 was closed without changing those assets.
 
 The [health ledger](https://github.com/loftwah/woodhouse-new/issues/180) holds the
 dated delivery evidence and links to the existing ownership issues.
+
+## What the November closeout missed · 24 December 2026 UTC
+
+The closeout above describes the old source pass. It did not establish that a recovered gallery preview points to the right download. This [#269](https://github.com/loftwah/woodhouse-new/issues/269) follow-up traces that failure and checks the separate release evidence boundary against [2a248d0](https://github.com/loftwah/woodhouse-new/tree/2a248d092033212858929729a54e2756b035b578). Woodhouse remains in preservation mode. This is a correction to the record. No hosted data, installation, release or product code changed.
+
+### Confirmed · the original returns, the download stays small
+
+On the [public gallery](https://woodhouse.loftwah.com/share/) select woodhouse-art-1326. Interrupt just the first original image request locally. The viewer offers a 235,342-byte WebP preview. Close it, restore the connection and open the same work. The original appears at 1024 × 1024. The status says it loaded. Download still gives the preview.
+
+This happened on both 390 × 844 WebKit and 1366 × 768 Chromium. The downloaded preview had SHA-256 prefix `d18e7a07371b49cc`. A browser-local comparison restoring the original target and label on success kept the preview available during failure and downloaded the 1,803,643-byte PNG on retry, prefix `888143dbb1166e8e`. The comparison intercepted the served script locally. The public site retains the failure.
+
+| Event | Guard and result | Source in src/components/ShowcaseGallery.astro |
+|---|---|---|
+| Render | The image and download start with the same original | 230–243 |
+| Open | A regular activation opens the dialog and focuses Close. If originalLoaded is unset, try the original | 420–435 |
+| Failure | Clear the image callbacks, switch to the preview if present, change the anchor and report the fallback | 439–452 |
+| Retry succeeds | Set originalLoaded and report success. Neither the anchor nor its label changes back | 431–438 |
+| Reopen | The loaded flag skips the request, so the stale link survives | 433 |
+| Move then close | Keep focus inside the next dialog. Restore the matching tile only once no viewer is open | 382–398, 474–480 |
+
+Keep the image source, download destination, label and status together on both outcomes. Keep navigation separate. The same renderer serves the wall and five page entry points, so a separate repair per page would repeat the defect. The ordinary path worked in both browsers. Opened 1326, moved to 1325, checked both originals, then Escape restored focus to tile 1325. The first page had 24 works. Failure of both original and fallback remains untested.
+
+### Boundaries worth retaining
+
+The source references below use the same revision. Each row records one family. A passed read cannot establish a write.
+
+| Family | What changes together | What was checked |
+|---|---|---|
+| Public art | `src/data/share-catalogue.ts:107–125,149–172` validates filters, requires project records and resolves eligible items before detail or pagination. Keep public availability separate from candidate selection and votes. | Public list returned 24 assets. No publication, withdrawal or proof that an earlier version survives replacement. |
+| Editorial | `src/content/repository.ts:394–407,442–446` filters public records. `src/pages/agents/facts.json.ts:16–34,71–76` matches project and snapshot and labels the record. | Public facts listed 12 projects and liveTelemetry false. No editorial refresh. |
+| Release | `scripts/release-status.mjs:145–169,195–202` checks receipt identity and each observation. `scripts/acceptance-evidence.mjs:44–79` binds time, preview and artifact. Retain the independent check after a source change. | Nine local tests passed. Changing the outer receipt alone cannot carry evidence forward. Missing, changed, old, future and pre-deployment evidence were exercised. No release ran. |
+| Analytics | `src/data/portfolio-reports.ts:203–228,269–281` checks the requested scope and source revision again after storage. | Read only. Two concurrent producers and interruption after the first write still need a controlled replay. |
+| Copy feedback | `src/components/ShareActions.astro:516–522,551–573` guards repeated image requests and clears pending after a failure. `src/data/share-feedback.ts:75–84` distinguishes download requests from completed saves. | This describes browser feedback. Neither a clipboard handoff nor a gallery view demonstrates a saved preference vote. |
+
+Repeat the release checks with `node --test scripts/acceptance-evidence.test.mjs scripts/record-evidence.test.mjs scripts/release-status.test.mjs`. This run used Node 22.23.4. The tests exercise controlled receipts, without a hosted release.
+
+The local untangle skill still matches the recorded blob. Applied its change-together test and the [state-map references](https://github.com/agent-tg/skills/blob/6e7090b62f0e2278193cc374b92a6ab6fddac77a/skills/implicit-state-machines/references/state-map-template.md) by direct review. No fresh two-client discovery proof. No optional comment or test sweep. This bounded pass omits the wider factory, scheduled jobs, account changes and private operations. Keep #269 open.
